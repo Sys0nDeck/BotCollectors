@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CommandBase : MonoBehaviour
 {
-    [SerializeField] private WorkerPool _workerPool;
+    [SerializeField] private WorkerBarrack _workerBarrack;
     [SerializeField] private Scaner _scaner;
 
     private Warehouse _warehouse;
@@ -31,18 +31,19 @@ public class CommandBase : MonoBehaviour
 
     private void SendWorker()
     {
-        if (_workerPool.IsWorkerAvaiable == false)
-            return;
-
-        var resource = _scaner.GetAvaiableResourcePosition();
-
-        if (resource != Vector3.zero)
-            _workerPool.SendWorker(transform, resource);
-        else if (_workerPool.IsWorkersInactive)
-            _scaner.Scan();
+        if (_workerBarrack.TryGetAvaiableWorker(out Worker worker))
+        {
+            var resource = _scaner.GetAvaiableResouce();
+            
+            if (resource != null)
+            {
+                worker.Initialize(transform, resource);
+                worker.Run();
+            }
+        }
     }
 
-    private void ShowResources(ResourceStack stack)
+    private void ShowResources(Resource stack)
     {
         Debug.Log($"{stack.Type}: {stack.Quantity}");
     }

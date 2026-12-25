@@ -9,12 +9,12 @@ public class ResourceRegistry : ScriptableObject
     public class ResourceEntry
     {
         public ResourceType Type;
-        public Resource ResourcePrefab;
+        public ResourceView ResourcePrefab;
     }
 
     [SerializeField] private List<ResourceEntry> _resources;
 
-    public Resource GetResourcePrefab(ResourceType type)
+    public ResourceView GetResourcePrefab(ResourceType type)
     {
         return GetPrefab(type).ResourcePrefab;
     }

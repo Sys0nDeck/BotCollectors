@@ -3,40 +3,40 @@ using System.Collections.Generic;
 
 public class Warehouse
 {
-    private List<ResourceStack> _resources;
+    private List<Resource> _resources;
 
-    public event Action<ResourceStack> ResourceValueChanged;
+    public event Action<Resource> ResourceValueChanged;
 
     public Warehouse()
     {
-        _resources = new List<ResourceStack>();
+        _resources = new List<Resource>();
     }
 
-    public List<ResourceStack> Resources
-        => new List<ResourceStack>(_resources);
+    public List<Resource> Resources
+        => new List<Resource>(_resources);
 
-    public void Add(ResourceStack stack)
+    public void Add(Resource stack)
     {
         var warehouseStack = GetStack(stack.Type);
         warehouseStack.Add(stack.Quantity);
         SendNotify(warehouseStack);
     }
 
-    private ResourceStack GetStack(ResourceType resourceType)
+    private Resource GetStack(ResourceType resourceType)
     {
-        foreach (ResourceStack stack in _resources)
+        foreach (Resource stack in _resources)
         {
             if (resourceType == stack.Type)
                 return stack;
         }
 
-        var newStack = new ResourceStack(resourceType, 0);
+        var newStack = new Resource(resourceType, 0);
         _resources.Add(newStack);
 
         return newStack;
     }
 
-    private void SendNotify(ResourceStack stack)
+    private void SendNotify(Resource stack)
     {
         ResourceValueChanged?.Invoke(stack);
     }

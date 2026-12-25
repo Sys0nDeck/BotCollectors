@@ -757,7 +757,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a7468b8d5a13a4cb7506d082d87b9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _resourceSpawner: {fileID: 1868755061}
+  _scanRadius: 40
+  _scanCooldown: 12
+  _scanDuration: 3
 --- !u!114 &1868755056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -770,7 +772,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f80c402bfce4f640b3439f82e513ccb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _workerPool: {fileID: 2094822265}
+  _workerBarrack: {fileID: 2094822265}
   _scaner: {fileID: 1868755054}
 --- !u!65 &1868755057
 BoxCollider:
@@ -855,7 +857,8 @@ Transform:
   m_LocalPosition: {x: -0.68, y: 0.59, z: 8.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2094822266}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1868755061
@@ -871,10 +874,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _resourceFactory: {fileID: 961010101}
-  _minScanRadius: 5
-  _maxScanRadius: 36
-  _minSpawnResource: 7
-  _maxSpawnResource: 20
+  _spawnCooldown: 20
+  _minSpawnRadius: 10
+  _maxSpawnRadius: 40
+  _minSpawnResource: 4
+  _maxSpawnResource: 12
+  _maxSpawnCount: 30
 --- !u!1 &2094822264
 GameObject:
   m_ObjectHideFlags: 0
@@ -886,7 +891,7 @@ GameObject:
   - component: {fileID: 2094822266}
   - component: {fileID: 2094822265}
   m_Layer: 0
-  m_Name: WorkerPool
+  m_Name: WorkerBarrack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -904,10 +909,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c780e62df876cc4c9cdbc85d9c2e6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _entityPrefab: {fileID: 8421993008287855410, guid: 4a0774940c85599418be0307942118fb, type: 3}
-  _poolCapacity: 5
-  _poolSize: 10
-  _maxMorker: 3
+  _workerPrefab: {fileID: 8421993008287855410, guid: 4a0774940c85599418be0307942118fb, type: 3}
+  _workerAmount: 3
 --- !u!4 &2094822266
 Transform:
   m_ObjectHideFlags: 0
@@ -921,7 +924,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1868755060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -932,6 +935,5 @@ SceneRoots:
   - {fileID: 1112061821}
   - {fileID: 440666177}
   - {fileID: 961010102}
-  - {fileID: 2094822266}
   - {fileID: 1868755060}
   - {fileID: 40409828}

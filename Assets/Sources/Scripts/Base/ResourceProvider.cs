@@ -1,23 +1,41 @@
 using System.Collections.Generic;
-using UnityEngine;
+using System.Linq;
 
 public class ResourceProvider
 {
-    private Queue<Vector3> _avaiableResource;
+    private List<ResourceView> _avaiableResource;
+    private List<ResourceView> _bisyResources;
 
-    public ResourceProvider(IEnumerable<Vector3> resourcePositions)
+    public ResourceProvider()
     {
-        _avaiableResource = new Queue<Vector3>(resourcePositions);
+        _avaiableResource = new List<ResourceView>();
+        _bisyResources = new List<ResourceView>();
     }
 
-    public Vector3 GetAvaiableResourcePosition()
+    public void AddNewResources(IEnumerable<ResourceView> newResources)
+    {
+        _avaiableResource = _avaiableResource.Union(newResources).Except(_bisyResources).ToList();
+    }
+
+    public ResourceView GetAvaiableResourcePosition()
     {
         if (_avaiableResource == null)
-            return Vector3.zero;
+            return null;
 
-        if (_avaiableResource.TryDequeue(out var resource))
+        foreach(var resource in _avaiableResource)
+        {
+            _bisyResources.Add(resource);
+            _avaiableResource.Remove(resource);
+            resource.ResourceHided += RemoveFromList;
             return resource;
+        }
 
-        return Vector3.zero;
+        return null;
+    }
+
+    private void RemoveFromList(ResourceView resource)
+    {
+        resource.ResourceHided -= RemoveFromList;
+        _bisyResources?.Remove(resource);
     }
 }

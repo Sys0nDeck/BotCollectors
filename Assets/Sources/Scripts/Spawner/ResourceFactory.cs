@@ -4,14 +4,14 @@ public class ResourceFactory : MonoBehaviour
 {
     [SerializeField] private ResourceRegistry _registry;
 
-    public Resource SpawnResource(ResourceStack stack)
+    public ResourceView SpawnResource(Resource stack)
     {
-        Resource prefab = _registry.GetResourcePrefab(stack.Type);
+        ResourceView prefab = _registry.GetResourcePrefab(stack.Type);
 
         if (prefab == null)
             return null;
 
-        Resource instance = Instantiate(prefab);
+        ResourceView instance = Instantiate(prefab);
         instance.Initialize(stack);
 
         return instance;

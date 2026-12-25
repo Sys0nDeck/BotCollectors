@@ -1,20 +1,35 @@
-using System;
-using UnityEngine;
-
-public class Resource : MonoBehaviour
+public class Resource
 {
-    public event Action<Resource> ResourceHided;
+    private ResourceType _resourceType;
+    private int _quantity;
 
-    public ResourceStack Data { get; private set; }
+    public ResourceType Type => _resourceType;
+    public int Quantity => _quantity;
 
-    public void Initialize(ResourceStack stack)
+    public Resource (ResourceType resourceType, int quantity)
     {
-        Data = stack;
+        _resourceType = resourceType;
+        _quantity = quantity;
     }
 
-    public void Hide()
+    public void Add(int amount)
     {
-        ResourceHided?.Invoke(this);
-        Destroy(gameObject);
+        _quantity += amount;
     }
+
+    public int Give(int amount)
+    {
+        if (IsEnought(amount))
+        {
+            _quantity -= amount;
+            return amount;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    private bool IsEnought(int amount)
+        => amount <= _quantity;
 }

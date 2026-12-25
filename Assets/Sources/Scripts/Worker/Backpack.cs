@@ -4,12 +4,12 @@ public class Backpack : MonoBehaviour
 {
     [SerializeField] private Transform _resourcePosition;
 
-    private Resource _resource;
+    private ResourceView _resource;
 
     public bool IsEmpty
         => _resource == null || _resource.Data.Quantity == 0;
 
-    public void Pack(Resource resource)
+    public void Pack(ResourceView resource)
     {
         if (_resource != null)
             return;
@@ -20,7 +20,7 @@ public class Backpack : MonoBehaviour
         _resource = resource;
     }
 
-    public Resource Unpack()
+    public ResourceView Unpack()
     {
         _resourcePosition.transform.DetachChildren();
         return _resource;
